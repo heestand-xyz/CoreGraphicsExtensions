@@ -92,6 +92,17 @@ public extension CGRect {
 
 public extension CGRect {
     
+    mutating func pad(_ padding: CGSize) {
+        self = padded(padding)
+    }
+    
+    func padded(_ padding: CGSize) -> CGRect {
+        CGRect(origin: origin - padding, size: size + padding * 2)
+    }
+}
+
+public extension CGRect {
+    
     static func + (lhs: CGRect, rhs: CGRect) -> CGRect {
         CGRect(x: lhs.minX + rhs.minX, y: lhs.minY + rhs.minY, width: lhs.width + rhs.width, height: lhs.height + rhs.height)
     }
