@@ -9,7 +9,22 @@ extension CGSize {
         case fixed
     }
     
+    /// Place in resolution with rounding to pixels.
+    public func pixelPlace(in resolution: CGSize, placement: Placement, roundToPixels: Bool = true) -> CGSize {
+        placed(in: resolution, placement: placement, roundToPixels: true)
+    }
+    
+    /// Place in resolution without rounding to pixels.
+    public func subPixelPlace(in resolution: CGSize, placement: Placement) -> CGSize {
+        placed(in: resolution, placement: placement, roundToPixels: false)
+    }
+    
+    @available(*, deprecated, message: "Please use pixelPlace or subPixelPlace")
     public func place(in resolution: CGSize, placement: Placement, roundToPixels: Bool = true) -> CGSize {
+        placed(in: resolution, placement: placement, roundToPixels: roundToPixels)
+    }
+
+    private func placed(in resolution: CGSize, placement: Placement, roundToPixels: Bool) -> CGSize {
        
         var resolution: CGSize = {
             switch placement {
