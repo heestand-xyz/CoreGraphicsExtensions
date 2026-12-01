@@ -7,7 +7,8 @@ import CoreGraphics
 public extension CGSize {
     
     var aspectRatio: CGFloat {
-        width / height
+        guard height != 0.0 else { return 1.0 }
+        return width / height
     }
     
     var count: Int {
